@@ -71,6 +71,7 @@ CLEAR_LOGS = "rm -rf /logs/verifier/*"
 # benchmark's embodied_first_exam/benchmarks/<folder>/; BENCHMARKS and BENCHMARK_DIRS below are views of this table, and
 # ci_checks/ci_scope.py --check holds its UNITS / FILES_IMAGE to it. A new benchmark adds one row here.
 BENCHMARK_TABLE = [
+    ("robosynchallenge-", "RoboSynChallenge", "robosynchallenge"),
     ("robotwin_2_0_", "RoboTwin 2.0", "robotwin-2"),
     ("dextoolbench_", "DexToolBench", "dextoolbench"),
     ("mujoco_playground_", "MuJoCo Playground", "mujoco-playground"),
