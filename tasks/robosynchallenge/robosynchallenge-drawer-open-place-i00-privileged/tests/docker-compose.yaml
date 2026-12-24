@@ -1,0 +1,13 @@
+services:
+  main:
+    x-gpu-memory-gb: 16   # GiB   # rcb-monitor
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: compute,graphics,utility
+    shm_size: "8gb"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
