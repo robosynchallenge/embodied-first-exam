@@ -107,7 +107,7 @@ harbor run -d embodied-first-exam@all -a oracle \
 # core set: 481 tasks; one mode: --standard (481), --privileged (416), --realtime (54)
 harbor run -d embodied-first-exam -a codex -m openai/gpt-6-astra
 
-# one benchmark (RoboARC, 212 task dirs); drop -p for every task (1211 tasks, 36 benchmarks)
+# one benchmark (RoboARC, 212 task dirs); drop -p for every task (1221 tasks, 37 benchmarks)
 harbor run -d embodied-first-exam@all -p tasks/roboarc -a codex -m openai/gpt-6-astra
 ```
 
