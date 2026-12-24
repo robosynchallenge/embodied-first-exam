@@ -47,6 +47,7 @@ def _own(d: str, *extra: str) -> list[str]:
 
 UNITS: dict[str, list[str]] = {
     "RoboTwin 2.0": _own("robotwin"),
+    "RoboSynChallenge": _own("robosynchallenge"),
     "DexToolBench": ["images/mujoco/"],   # serves server_mj.py
     "MuJoCo Playground": ["images/mujoco/", "embodied_first_exam/benchmarks/dextoolbench/standard/", "images/dextoolbench-files/"],   # ALOHA / Panda: DexToolBench's grader
     "KinDER": _own("kinder"),

@@ -909,3 +909,20 @@ sim = { cpus = 8, memory_gb = 6, pids = 1024, gpu_memory_gb = 5 }
 recommended_gpu = "an NVIDIA GPU of compute capability 8.0-9.0 with EGL (RTX 4090 / L40S / L4)"
 measured = "oracle and nop trials on an RTX 4090 (the trial's resource monitor every 5 s) and an L40S (cgroup memory.peak, per-process GPU memory every 2 s; 3 tasks, the episode video rendered at the end): the sim service 2.9 GiB of memory, 2.9 GiB of GPU memory, 259 threads, 7.4 CPU cores while it runs the motion skills; the agent's container (the client) 0.03 GiB, 52 threads"
 caps_measured = "per-container peaks in 9 oracle and nop trials: the sim service memory 2.9 GiB -> max(1.5 x peak, peak + 3), rounded up: 6 GiB; GPU memory 2.9 GiB -> max(1.5 x peak, peak + 2), rounded up: 5 GiB; 259 threads -> 1024; CPU 7.4 cores -> 8; the agent's container memory 0.03 GiB -> peak + 2, rounded up: 3 GiB; 52 threads -> 1024; disk: the minimum (10 GiB); the sim service's memory covers its largest legal call (1 camera 448x448, 62 frames (62 images): a 30 s observe at one frame per control step, the first and the last; max_frames_per_call 3000 is not reachable): 0.05 GiB to build the response on top of the simulator's 2.9 GiB"
+
+[[cap]]
+match = "^robosynchallenge-.*-privileged$"
+main = { cpus = 8, memory_gb = 24, pids = 2048, gpu_memory_gb = 16, disk_gb = 30 }
+gpu_types = ["RTX 4090", "L40S"]
+recommended_gpu = "RTX 4090 (24 GiB)"
+measured = "Provisional envelope for headless dual-arm simulation on an RTX 5090"
+caps_measured = "Includes three 640x480 cameras, graphics and planning. Full Harbor measurements pending."
+
+[[cap]]
+match = "^robosynchallenge-.*-standard$"
+main = { cpus = 4, memory_gb = 4, pids = 1024, disk_gb = 10 }
+sim = { cpus = 8, memory_gb = 24, pids = 2048, gpu_memory_gb = 16 }
+gpu_types = ["RTX 4090", "L40S"]
+recommended_gpu = "RTX 4090 (24 GiB)"
+measured = "Provisional envelope for headless dual-arm simulation on an RTX 5090"
+caps_measured = "GPU on the sidecar only. Client uses the standard CPU image. Full Harbor measurements pending."

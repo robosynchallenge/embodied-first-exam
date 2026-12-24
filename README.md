@@ -113,7 +113,7 @@ harbor run -d embodied-first-exam@all -p tasks/roboarc -a codex -m openai/gpt-6-
 
 With a subscription: `codex login`, then `CODEX_FORCE_AUTH_JSON=1 harbor run ...`; or put the `claude setup-token` token in `.env` as `CLAUDE_CODE_OAUTH_TOKEN`, then `CLAUDE_FORCE_OAUTH=1 harbor run ... -a claude-code -m anthropic/claude-opus-5-5`.
 
-Without a clone: `uv tool install embodied-first-exam --with-executables-from harbor`. The paper counts 35 suites (all but HumanCLAW): 1156 tasks, 2294 task dirs.
+Without a clone: `uv tool install embodied-first-exam --with-executables-from harbor`. The paper counts 35 suites: 1156 tasks, 2294 task dirs.
 <!-- /quick-start -->
 
 ## Contribute
