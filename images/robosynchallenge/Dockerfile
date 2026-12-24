@@ -112,6 +112,10 @@ def array(tensor):
     return tensor.detach().cpu().numpy().copy()
 
 
+class SceneMismatch(RuntimeError):
+    """The physical state differs from the pinned instance."""
+
+
 class Episode:
     """A step applies absolute joint targets through the native controller."""
     control_dt = 0.04
@@ -154,9 +158,10 @@ class Episode:
         if self.lo.shape != (14,) or not np.isclose(self.core.step_dt, self.control_dt):
             raise ValueError("Unexpected joint layout or timestep")
         self.reset()
-        self.start_sha = instance.get("start_sha", self.state_sha())
-        if self.state_sha() != self.start_sha:
-            raise RuntimeError("Frozen scene did not reproduce")
+        actual = self.state_sha()
+        self.start_sha = instance.get("start_sha", actual)
+        if actual != self.start_sha:
+            raise SceneMismatch("Frozen scene did not reproduce")
 
     def reset(self):
         seed = self.instance["seed"]
@@ -211,7 +216,7 @@ class Episode:
         if self.steps == 0 and "initial" in self.instance:
             expected = self.instance["initial"]
             if state.keys() != expected.keys():
-                raise RuntimeError("Frozen entity list changed")
+                raise SceneMismatch("Frozen entity list changed")
             for key, values in state.items():
                 tolerance = 0.002 if key.endswith("vel") else 0.0001
                 if key == "pipette/pose" and len(values) == 16:
@@ -221,7 +226,7 @@ class Episode:
                     tolerance = tolerance.ravel()
                 if len(values) != len(expected[key]) or not np.allclose(
                         values, expected[key], atol=tolerance, rtol=0):
-                    raise RuntimeError(f"Frozen scene mismatch at {key}")
+                    raise SceneMismatch(f"Frozen scene mismatch at {key}")
             # Only the initial contact-settling noise is canonicalized. Mid-episode
             # journals and final states use the unrounded simulation state.
             state = expected

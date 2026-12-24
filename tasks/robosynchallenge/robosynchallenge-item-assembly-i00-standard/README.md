@@ -8,7 +8,7 @@
 | Mode | standard |
 | Instance | `item_assembly`, seed 0 |
 | Time limit | 1 h |
-| Reference solution | Pipeline check only |
+| Reference solution | Included |
 
 ## Task
 Pick up two centrifuge tubes from the table and dock them horizontally.

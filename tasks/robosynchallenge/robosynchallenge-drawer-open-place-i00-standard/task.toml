@@ -28,8 +28,9 @@ family = "drawer_open_place"
 dynamics = "static"
 instance_seed = 2
 expert_time_estimate_hours = 1.0
-oracle = "partial"
-oracle_evidence = "Reference joint targets recorded offline from the upstream task program and replayed through the native controller. GPU verification pending. See the PR for replay results."
+oracle = "full"
+validated = false
+oracle_evidence = "Reference joint targets recorded offline from the upstream task program and replayed through the native controller. Passed the GPU service trial. See the PR for replay results."
 protocol = "eai-standard/3.0"
 
 [verifier]

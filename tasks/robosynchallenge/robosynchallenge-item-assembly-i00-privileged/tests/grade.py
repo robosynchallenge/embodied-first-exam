@@ -37,10 +37,15 @@ def read_rows(path, limit):
 
 
 def replay(result):
-    from episode import Episode, film
+    from episode import Episode, SceneMismatch, film
     instance = json.loads(Path("/tests/instance.json").read_text())
     rows = read_rows(Path("/app/output/trajectory.npz"), instance["horizon"])
-    scene = Episode(instance)
+    try:
+        scene = Episode(instance)
+    except SceneMismatch:
+        traceback.print_exc()
+        result.write_text(json.dumps({"success": 0, "instance_mismatch": 1, "infra_error": 1}))
+        return
     try:
         film(scene, rows, LOG / "replay.mp4")
         outcome = dict(success=int(scene.success), state_sha=scene.state_sha())
@@ -59,6 +64,8 @@ def grade(repeats):
         result = LOG / f"attempt-{attempt}.json"
         subprocess.run([sys.executable, __file__, str(result)], check=True, timeout=540)
         outcome = json.loads(result.read_text())
+        if outcome.get("infra_error"):
+            return outcome
         if outcome["success"]:
             break
     return {"success": outcome["success"], "control_steps": len(rows), "grader_error": 0,

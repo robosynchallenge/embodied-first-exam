@@ -23,8 +23,8 @@ predicates are retained. Control traces live only under each task's `solution/`.
 
 An instance uses the demonstration step budget from the clear configuration. Policy evaluation
 may use a shorter budget upstream. A reset seeds Python, NumPy, Torch and Gym. After settling,
-each element of the pose and joint arrays must match the reference within 0.0001 (0.0002 for the pipette rotation matrix after contact settling), and velocities
-within 0.002 in native units, with zero relative tolerance. The initial fingerprint uses the
+each element of the pose and joint arrays must match the reference within 0.0001 in native units. The pipette rotation matrix
+allows 0.0002 per entry. Velocities allow 0.002. All relative tolerances are zero. The initial fingerprint uses the
 reference only after those checks. Journal and final fingerprints use the unrounded state. A
 divergent replay cannot resume a live session from an incompatible checkpoint.
 

@@ -8,7 +8,7 @@
 | Mode | standard |
 | Instance | `drawer_open_place`, seed 2 |
 | Time limit | 1 h |
-| Reference solution | Pipeline check only |
+| Reference solution | Included |
 
 ## Task
 Open the drawer, pick the tomato with the other arm then place it in the drawer.

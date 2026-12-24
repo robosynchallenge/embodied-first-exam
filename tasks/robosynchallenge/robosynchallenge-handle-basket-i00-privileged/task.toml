@@ -15,7 +15,8 @@ dynamics = "static"
 instance_seed = 0
 expert_time_estimate_hours = 1.0
 oracle = "partial"
-oracle_evidence = "Reference joint targets recorded offline from the upstream task program and replayed through the native controller. GPU verification pending. See the PR for replay results."
+validated = false
+oracle_evidence = "Reference joint targets recorded offline from the upstream task program and replayed through the native controller. Did not pass the GPU trial. Contact dynamics can vary. See the PR for replay results."
 replays = 3
 
 [verifier]

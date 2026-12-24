@@ -8,7 +8,7 @@
 | Mode | privileged |
 | Instance | `items_handover`, seed 0 |
 | Time limit | 1 h |
-| Reference solution | Pipeline check only |
+| Reference solution | Included |
 
 ## Task
 Pick up the pen, hand it over to the other arm and then place it into the pen holder.

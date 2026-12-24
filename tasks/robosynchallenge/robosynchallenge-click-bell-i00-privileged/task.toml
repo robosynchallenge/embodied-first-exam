@@ -15,6 +15,7 @@ dynamics = "static"
 instance_seed = 0
 expert_time_estimate_hours = 1.0
 oracle = "full"
+validated = false
 oracle_evidence = "Reference joint targets recorded offline from the upstream task program and replayed through the native controller. Passed the separate GPU verifier. See the PR for replay results."
 replays = 3
 

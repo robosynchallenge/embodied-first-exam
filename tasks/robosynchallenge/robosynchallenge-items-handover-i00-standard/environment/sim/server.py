@@ -5,8 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-from episode import CAMERAS, Episode, LAYOUT, film
-from rcb_service import main
+from episode import CAMERAS, Episode, LAYOUT, SceneMismatch, film
+from rcb_service import InstanceMismatch, main
 
 ACTION = "joint_position"
 
@@ -59,7 +59,10 @@ class Sim(Episode):
 
 
 def build():
-    return Sim(json.loads(Path(os.environ["RCB_INSTANCE"]).read_text()))
+    try:
+        return Sim(json.loads(Path(os.environ["RCB_INSTANCE"]).read_text()))
+    except SceneMismatch as exc:
+        raise InstanceMismatch(str(exc)) from exc
 
 
 if __name__ == "__main__":

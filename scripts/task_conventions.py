@@ -2041,6 +2041,7 @@ BEFORE_YOU_RUN = {
                      "Build two evaluator images; Neural Fly tasks: run "
                      "`images/control-transfer/fetch_assets.sh --fit-fly` before the control-transfer build", NO_BUILD),
     "RoboLab": ("Others", NOTHING, f"20-60 min, 60 GB ({ISAAC})"),
+    "RoboSynChallenge": ("Upstream and license", NOTHING, "Build locally with DexSim, allow 30 GB (estimate)"),
     "RoboWits": ("Overview", "BlenderKit models for 12 of 15 tasks in `RCB_ROBOWITS_BLENDERKIT` (gated dataset or own key)",
                  NO_BUILD),
     "VLABench": ("Others", NOTHING, "5-20 min, 40 GB (CPU; assets state no licence)"),

@@ -8,7 +8,7 @@
 | Mode | standard |
 | Instance | `table_rearrangement`, seed 0 |
 | Time limit | 1 h |
-| Reference solution | Pipeline check only |
+| Reference solution | Included |
 
 ## Task
 Pick the fork and the spoon, place them next to the plate.
