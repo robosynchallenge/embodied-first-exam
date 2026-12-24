@@ -2171,7 +2171,7 @@ def readme_quick_start(tasks_dir: Path | None = None) -> str:
     bases = len({base_of(p) for p in dirs})
     benches = len({p.parent.name for p in dirs})
     arc = sum(1 for p in dirs if p.parent.name == "roboarc")
-    paper = [p for p in dirs if p.parent.name != "humanclaw"]
+    paper = [p for p in dirs if p.parent.name not in {"humanclaw", "robosynchallenge"}]
     m = "-a codex -m openai/gpt-6-astra"
     d = "harbor run -d embodied-first-exam"
     modes = ", ".join(f"--{k} ({per[k]})" for k in ("standard", "privileged", "realtime"))
@@ -2196,7 +2196,7 @@ def readme_quick_start(tasks_dir: Path | None = None) -> str:
         "setup-token` token in `.env` as `CLAUDE_CODE_OAUTH_TOKEN`, then `CLAUDE_FORCE_OAUTH=1 harbor run ... "
         "-a claude-code -m anthropic/claude-opus-5-5`.", "",
         "Without a clone: `uv tool install embodied-first-exam --with-executables-from harbor`. The paper counts "
-        f"{len({p.parent.name for p in paper})} suites (all but HumanCLAW): {len({base_of(p) for p in paper})} tasks, "
+        f"{len({p.parent.name for p in paper})} suites: {len({base_of(p) for p in paper})} tasks, "
         f"{len(paper)} task dirs.", "",
     ])
 

@@ -43,7 +43,6 @@ Every task that uses a GPU needs the NVIDIA driver and the NVIDIA Container Tool
 | [roboEngineer](roboengineer/README.md) | any NVIDIA GPU, for some of its tasks |
 | [RoboLab](robolab/README.md) | an RTX-class GPU (with RT cores; not A100 or H100) |
 | [RoboPaint](robopaint/README.md) | any NVIDIA GPU |
-| [RoboSynChallenge](robosynchallenge/README.md) | an RTX-class GPU (with RT cores; not A100 or H100) |
 | [RoboTwin 2.0](robotwin-2/README.md) | any NVIDIA GPU |
 | [RoboWits](robowits/README.md) | any NVIDIA GPU |
 | [VLABench](vlabench/README.md) | none |
@@ -82,7 +81,6 @@ A built image may not be redistributed; building it accepts the licences in the 
 | [ManiGuard](maniguard/README.md#others) | about 20 min, 50 GB (Isaac Sim) |
 | [RoboDojo](robodojo/README.md#before-you-run) | 30-90 min, 150 GB (Isaac Sim; 41 GB of assets, cuRobo licence) |
 | [RoboLab](robolab/README.md#others) | 20-60 min, 60 GB (Isaac Sim) |
-| [RoboSynChallenge](robosynchallenge/README.md#upstream-and-license) | Build locally with DexSim, allow 30 GB (estimate) |
 | [VLABench](vlabench/README.md#others) | 5-20 min, 40 GB (CPU; assets state no licence) |
 | [YAMLab](yamlab/README.md#overview) | about 25 min, 60 GB (Isaac Sim) |
 
