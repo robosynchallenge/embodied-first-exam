@@ -22,11 +22,17 @@ presets, demonstrations and collection code. Two constants/helpers needed by the
 predicates are retained. Control traces live only under each task's `solution/`.
 
 An instance uses the demonstration step budget from the clear configuration. Policy evaluation
-may use a shorter budget upstream. A reset seeds Python, NumPy, Torch and Gym. After settling,
-each element of the pose and joint arrays must match the reference within 0.0001 in native units. The pipette rotation matrix
-allows 0.0002 per entry. Velocities allow 0.002. All relative tolerances are zero. The initial fingerprint uses the
-reference only after those checks. Journal and final fingerprints use the unrounded state. A
-divergent replay cannot resume a live session from an incompatible checkpoint.
+may use a shorter budget upstream. A reset seeds Python, NumPy, Torch and Gym.
+
+On cold workers the settled poses of vessels can vary even with the same seed. For pouring,
+mixing and pipetting, the simulator's `episode_prepare` hook places the task objects at the
+recorded poses and clears their motion before the first camera observation. For the pipette,
+it also restores the plunger position. No control steps or success tests run in this hook.
+
+Each initial pose and joint element must match the frozen instance within 0.0001 and each
+velocity within 0.002 in native units. Relative tolerance is zero. The start fingerprint uses
+the reference only after these checks. A mismatch is an infrastructure error. Later state
+fingerprints use the unrounded state, so an incompatible replay cannot resume a live session.
 
 ## Interface
 

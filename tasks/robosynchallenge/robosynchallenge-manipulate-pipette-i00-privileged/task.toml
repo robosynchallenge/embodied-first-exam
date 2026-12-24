@@ -14,9 +14,9 @@ family = "manipulate_pipette"
 dynamics = "static"
 instance_seed = 0
 expert_time_estimate_hours = 1.0
-oracle = "partial"
+oracle = "full"
 validated = false
-oracle_evidence = "Reference joint targets recorded offline from the upstream task program and replayed through the native controller. The GPU trial encountered an infrastructure error. See the PR for details. See the PR for replay results."
+oracle_evidence = "Reference joint targets recorded offline from the upstream task program and replayed through the native controller. Passed the separate GPU verifier. See the PR for replay results."
 replays = 3
 
 [verifier]

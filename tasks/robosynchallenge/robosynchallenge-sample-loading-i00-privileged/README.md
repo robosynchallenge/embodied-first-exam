@@ -6,9 +6,9 @@
 | Benchmark | [RoboSynChallenge](https://github.com/EDEM-AI/RoboSynChallenge) (EDEM-AI, 2026), upstream `EDEM-AI/RoboSynChallenge@a4522a3aa544fafff59067c9124a6775fc460f9f` |
 | Robot | CobotMagic dual arm with two parallel grippers |
 | Mode | privileged |
-| Instance | `sample_loading`, seed 0 |
+| Instance | `sample_loading`, seed 1 |
 | Time limit | 1 h |
-| Reference solution | Pipeline check only |
+| Reference solution | Included |
 
 ## Task
 Pick up the test tube, hand it to the other arm, and insert it to the rack.

@@ -8,7 +8,7 @@
 | Mode | standard |
 | Instance | `manipulate_pipette`, seed 0 |
 | Time limit | 1 h |
-| Reference solution | Pipeline check only |
+| Reference solution | Included |
 
 ## Task
 Use the pipette on the table to transfer liquid from one beaker to another.

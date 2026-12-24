@@ -8,7 +8,7 @@
 | Mode | standard |
 | Instance | `handle_basket`, seed 0 |
 | Time limit | 1 h |
-| Reference solution | Pipeline check only |
+| Reference solution | Included |
 
 ## Task
 Pick the carton and place it in the basket, carry the basket with the other arm.

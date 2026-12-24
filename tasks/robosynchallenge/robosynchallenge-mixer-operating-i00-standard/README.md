@@ -8,7 +8,7 @@
 | Mode | standard |
 | Instance | `mixer_operating`, seed 0 |
 | Time limit | 1 h |
-| Reference solution | Pipeline check only |
+| Reference solution | Included |
 
 ## Task
 Pick the beaker, place it on the mixer, then flip the toggle switch with the other arm.

@@ -8,7 +8,7 @@
 | Mode | standard |
 | Instance | `water_pouring`, seed 1 |
 | Time limit | 1 h |
-| Reference solution | Pipeline check only |
+| Reference solution | Included |
 
 ## Task
 Pick the cup and the bottle with the other arm, pour the water from bottle to cup.

@@ -99,6 +99,11 @@ ROOT = Path(os.environ.get("SCENE_ROOT", "/opt/scene"))
 CAMERAS = {"overhead": "cam_high", "left": "cam_left_wrist", "right": "cam_right_wrist"}
 LAYOUT = [f"{side}_{joint}" for side in ("left", "right")
           for joint in ("j1", "j2", "j3", "j4", "j5", "j6", "finger")]
+SETTLED = {
+    "water_pouring": ("bottle", "cup"),
+    "mixer_operating": ("beaker", "beaker_mixer"),
+    "manipulate_pipette": ("beaker1", "pipette"),
+}
 EVENTS = {"click_bell", "handle_basket", "water_pouring"}
 
 
@@ -171,10 +176,29 @@ class Episode:
         self.core._robosyn_episode_seed = seed
         for space in (self.env.action_space, self.env.observation_space, self.core.single_action_space):
             space.seed(seed)
-        self.obs, _ = self.env.reset(seed=seed, options={"save_data": False})
+        options = {"save_data": False}
+        if self.instance["family"] in SETTLED and "initial" in self.instance:
+            options["episode_prepare"] = self._restore_settled_objects
+        self.obs, _ = self.env.reset(seed=seed, options=options)
         self.cmd = self.proprio().astype(float)
         self.steps = 0
         self.success = False
+
+    def _restore_settled_objects(self):
+        """Restore the pinned object poses at rest before capturing the first observation."""
+        ids = torch.tensor([0], device=self.core.device, dtype=torch.long)
+        for uid in SETTLED[self.instance["family"]]:
+            target = self.instance["initial"][uid + "/pose"]
+            pose = torch.tensor(target, dtype=torch.float32, device=self.core.device)
+            if uid == "pipette":
+                obj = self.core.sim.get_articulation(uid)
+                values = self.instance["initial"]["pipette/qpos"]
+                qpos = torch.tensor([values], dtype=torch.float32, device=self.core.device)
+                obj.set_qpos(qpos, joint_ids=None, env_ids=ids, target=False)
+            else:
+                obj = self.core.sim.get_rigid_object(uid)
+            obj.set_local_pose(pose.reshape(1, 4, 4), env_ids=ids)
+            obj.clear_dynamics(env_ids=ids)
 
     def proprio(self):
         return array(self.core.robot.get_qpos()[0, self.core.active_joint_ids]).astype(np.float32)
@@ -220,11 +244,6 @@ class Episode:
                 raise SceneMismatch("Frozen entity list changed")
             for key, values in state.items():
                 tolerance = 0.002 if key.endswith("vel") else 0.0001
-                if key == "pipette/pose" and len(values) == 16:
-                    # Contact settling varies in the rotation block only.
-                    tolerance = np.full((4, 4), 0.0001)
-                    tolerance[:3, :3] = 0.0002
-                    tolerance = tolerance.ravel()
                 if len(values) != len(expected[key]) or not np.allclose(
                         values, expected[key], atol=tolerance, rtol=0):
                     raise SceneMismatch(f"Frozen scene mismatch at {key}")
