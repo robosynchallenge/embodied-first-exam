@@ -1,0 +1,49 @@
+[benchmark]
+name = "RoboSynChallenge"
+citation = "EDEM-AI, 2026"
+url = "https://github.com/EDEM-AI/RoboSynChallenge"
+repo = "EDEM-AI/RoboSynChallenge"
+commit = "a4522a3aa544fafff59067c9124a6775fc460f9f"
+others = "One clear-scene instance. The step cap is the upstream demonstration horizon. Predicate limitations are shared by both modes."
+
+[license]
+text = "RoboSynChallenge source is Apache-2.0. EmbodiChain, DexSim Engine and third-party assets retain their own terms. Build locally with licensed dependencies. No engine binary or prebuilt image is distributed here."
+
+[robots]
+cobotmagic = "CobotMagic dual arm with two parallel grippers"
+
+[modes.standard]
+success = "The isolated live episode is graded at finish or the control-step limit. No online success signal is exposed. There is no grading replay."
+
+[modes.privileged]
+success = "The verifier reads the finite absolute targets in trajectory.npz and replays them from the fixed scene in up to three fresh processes. The first successful replay passes. Missing or invalid trajectories score zero."
+
+[families.click_bell]
+success = "Depress the bell button by at least 4.8 mm at some point during the episode."
+
+[families.drawer_open_place]
+success = "Place the tomato in the drawer. The check uses a horizontal distance of at most 10 cm from the drawer reference. It does not test opening or containment separately."
+
+[families.handle_basket]
+success = "Carry the basket past the 15 cm displacement threshold in positive Y with the carton above it and within 10 cm horizontally for 55 consecutive steps."
+
+[families.item_assembly]
+success = "Dock the two tubes after at least five steps with axes aligned within 15 degrees, lateral offset at most 2 cm and contact distance at most 3 mm."
+
+[families.items_handover]
+success = "Finish with the pen upright in its holder. The check uses orientation, horizontal proximity (3 cm) and vertical overlap where available. It does not score the handover separately."
+
+[families.manipulate_pipette]
+success = "Press the plunger past two thirds of its travel at least once. Finish with the pipette and first beaker tilted less than 20 degrees from upright. Fluid volume is not measured."
+
+[families.mixer_operating]
+success = "Switch on the mixer by contact with a finger. Leave the beaker upright on it, within 8 cm horizontally of the target. The switch check uses a contact impulse and finger proximity."
+
+[families.sample_loading]
+success = "Insert the test tube into the rack. Keep it stable for eight steps near the target hole (horizontal error under 3.5 cm)."
+
+[families.table_rearrangement]
+success = "Leave the spoon and fork on opposite sides of the plate, offset by minus and plus 16 cm along Y respectively within 2 cm, no more than 5 cm above the plate."
+
+[families.water_pouring]
+success = "Tilt the grasped bottle over the cup through the allowed pouring range (45 to 120 degrees) and return it upright without dropping it. The check uses poses rather than fluid volume."
