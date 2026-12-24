@@ -129,6 +129,43 @@
   },
   "handle_basket": {
     "runs": {
+      "extended_hold": {
+        "commands_sha256": "b5371812c4bcd6c1b8621b24dd3c992cf644943fcea004a2aed8f36f473d6a84",
+        "fresh_processes": [
+          {
+            "final_sha": "7d9a720d518ee585a5a55974ca942f10ccf6bfc694860bb2dc4e4a809d6cd377",
+            "rows": 706,
+            "start_sha": "f994d637e56a19cbb186b72611a7995b02c135cfbdb1d088416929fa3ec2400a",
+            "success": true
+          },
+          {
+            "final_sha": "bede0e554758205f132b66df2e284cf7f00b214c0ccbb3d74e40a28f2410aa0c",
+            "rows": 706,
+            "start_sha": "f994d637e56a19cbb186b72611a7995b02c135cfbdb1d088416929fa3ec2400a",
+            "success": true
+          }
+        ],
+        "frozen_start_sha": "f994d637e56a19cbb186b72611a7995b02c135cfbdb1d088416929fa3ec2400a",
+        "live": 1,
+        "live_final_sha": "a3b164b76cff97ed340fc3f461dc8d31af33c3c8edbfeae8a3234edd1a0764ae",
+        "nop": 0,
+        "privileged": {
+          "control_steps": 706,
+          "grader_error": 0,
+          "replays": 1,
+          "replays_succeeded": 1,
+          "success": 1
+        },
+        "replay_attempts": [
+          {
+            "state_sha": "7fa950ca033182f2972d4be08cb02906c77cdaa09157ff63319f60b38321f631",
+            "success": 1
+          }
+        ],
+        "seed": 0,
+        "steps": 706,
+        "video": "graded privileged replay"
+      },
       "initial": {
         "commands_sha256": "47eb0ab3acee875c874be444d60b44c44875e9b302275151854ee9422db3037a",
         "fresh_processes": [
@@ -172,9 +209,33 @@
         ],
         "seed": 0,
         "steps": 631
+      },
+      "seed5_preempted": {
+        "commands_sha256": "b4c1e31cf04fc011fd055f5d2e777440669c04246f3e146f5afe76d224a6140b",
+        "fresh_processes": [
+          {
+            "final_sha": "4444dd23f0b2ac07b96395a4180925958208cde6ae151f7e93c3850f023e8167",
+            "rows": 629,
+            "start_sha": "87227a4e9ea294f880fdc194d1d2143295ba9a3eb22a8744a636a8460cb86110",
+            "success": true
+          },
+          {
+            "final_sha": "c41988c1c5201911e05924bc5a12295190885e062b0bb5ee296805f0b6c28f52",
+            "rows": 629,
+            "start_sha": "87227a4e9ea294f880fdc194d1d2143295ba9a3eb22a8744a636a8460cb86110",
+            "success": false
+          }
+        ],
+        "frozen_start_sha": "87227a4e9ea294f880fdc194d1d2143295ba9a3eb22a8744a636a8460cb86110",
+        "live": 0,
+        "live_final_sha": "3fa0f6a3b31f770a6be204d15cf93cadc89b7d2fb5688a1664104837e14628b5",
+        "nop": 0,
+        "seed": 5,
+        "status": "preempted before independent verifier results were collected",
+        "steps": 629
       }
     },
-    "selected": "initial"
+    "selected": "extended_hold"
   },
   "item_assembly": {
     "runs": {
@@ -323,6 +384,7 @@
           }
         ],
         "frozen_start_sha": "7549c84e11af82962ff9af3514aed6ec5854d989c09d8475e07abd69f4ee9852",
+        "mismatch_field": "beaker1/pose",
         "privileged": {
           "infra_error": 1,
           "instance_mismatch": 1,
@@ -363,9 +425,46 @@
         "replay_attempts": [],
         "seed": 0,
         "steps": 616
+      },
+      "settled_objects": {
+        "commands_sha256": "72b64ec3b256d364c3669f9c759efe642b478966fde3b3d27e75ad6416abdab5",
+        "fresh_processes": [
+          {
+            "final_sha": "b8188768e91df9baaa993a71ec677071be719286a6e3cb50cf825c672481afbf",
+            "rows": 616,
+            "start_sha": "421a6664956333ad557f67b2ee5c6a497cbc179e95c703e9aa571968e56cd291",
+            "success": true
+          },
+          {
+            "final_sha": "e783b90b1bb330d5a8e7663aefe4102d45b4a313f9388dae2f5121c10c6ecd29",
+            "rows": 616,
+            "start_sha": "421a6664956333ad557f67b2ee5c6a497cbc179e95c703e9aa571968e56cd291",
+            "success": true
+          }
+        ],
+        "frozen_start_sha": "421a6664956333ad557f67b2ee5c6a497cbc179e95c703e9aa571968e56cd291",
+        "live": 1,
+        "live_final_sha": "e1a7643fb3b7ab45daabc5e421a80b3adaba380cd8c4272db4c8ba76cc99aec2",
+        "nop": 0,
+        "privileged": {
+          "control_steps": 616,
+          "grader_error": 0,
+          "replays": 1,
+          "replays_succeeded": 1,
+          "success": 1
+        },
+        "replay_attempts": [
+          {
+            "state_sha": "29cbfc66b2fa02e43d6dcdce36a1a0b1d8cce8b8ef8978802ab6cfa8adee178f",
+            "success": 1
+          }
+        ],
+        "seed": 0,
+        "steps": 616,
+        "video": "graded privileged replay"
       }
     },
-    "selected": "confirmation"
+    "selected": "settled_objects"
   },
   "mixer_operating": {
     "runs": {
@@ -386,6 +485,7 @@
           }
         ],
         "frozen_start_sha": "1a501b009e7a523ea3ab7d79ec8ee6757ec310e9c018f59b3cf266aadbf6b734",
+        "mismatch_field": "beaker/pose",
         "privileged": {
           "infra_error": 1,
           "instance_mismatch": 1,
@@ -421,12 +521,86 @@
         "nop": 0,
         "seed": 0,
         "steps": 604
+      },
+      "settled_objects": {
+        "commands_sha256": "d74adf1ccb33c4de1630297dfe944e1e723336078904321a02a2d76ecff2e457",
+        "fresh_processes": [
+          {
+            "final_sha": "20e4e9f58b4ac8773e55f10f3972e35fad82575d23fc9d614d01cfa505871098",
+            "rows": 604,
+            "start_sha": "3d963954ed40d20e9de4955f7e02163e4dc50f48cbeea2cf4f57e1794c6c278c",
+            "success": true
+          },
+          {
+            "final_sha": "645ada65b1ef4c0bd92f9fd4a859ed4e8e21983d962a2c0463b096d0576b5933",
+            "rows": 604,
+            "start_sha": "3d963954ed40d20e9de4955f7e02163e4dc50f48cbeea2cf4f57e1794c6c278c",
+            "success": true
+          }
+        ],
+        "frozen_start_sha": "3d963954ed40d20e9de4955f7e02163e4dc50f48cbeea2cf4f57e1794c6c278c",
+        "live": 1,
+        "live_final_sha": "42892f9daff3b46aa01f8863efe868c321ccdd6c4a1bf764a09b2e2794c2a960",
+        "nop": 0,
+        "privileged": {
+          "control_steps": 604,
+          "grader_error": 0,
+          "replays": 1,
+          "replays_succeeded": 1,
+          "success": 1
+        },
+        "replay_attempts": [
+          {
+            "state_sha": "18abcd6f8e88aac74fc580281a9e43f54437f672edd47ebf50589fba67a64f5e",
+            "success": 1
+          }
+        ],
+        "seed": 0,
+        "steps": 604,
+        "video": "graded privileged replay"
       }
     },
-    "selected": "confirmation"
+    "selected": "settled_objects"
   },
   "sample_loading": {
     "runs": {
+      "confirmation": {
+        "commands_sha256": "a2395183b436edc76ea2c59a50410c7fbd964ed617652d999fff87e0f5eb0374",
+        "fresh_processes": [
+          {
+            "final_sha": "4a18bb646c5932594f40d3ca9a7022273c3b735be58ec0a19460cbdd0eb7b80d",
+            "rows": 660,
+            "start_sha": "8eb025d17e3d3101eb67443aa7150a5cb750e194b3e3948e275c89cd1844eaf3",
+            "success": true
+          },
+          {
+            "final_sha": "d83e7bd774d36e250419b2207a2957498e6b940c65664a5e982dda0caf99fad8",
+            "rows": 660,
+            "start_sha": "4f88ddafe29993f02adf06dc7a7f4fdd8ef5e8f23663b802867a7c8fa4c91734",
+            "success": true
+          }
+        ],
+        "frozen_start_sha": "8eb025d17e3d3101eb67443aa7150a5cb750e194b3e3948e275c89cd1844eaf3",
+        "live": 1,
+        "live_final_sha": "116297906f63e73730f550d83c967228ec5bbec8cbfa7ff96cea034dece9c164",
+        "nop": 0,
+        "privileged": {
+          "control_steps": 660,
+          "grader_error": 0,
+          "replays": 1,
+          "replays_succeeded": 1,
+          "success": 1
+        },
+        "replay_attempts": [
+          {
+            "state_sha": "1595aaeed0274cb817fa396298093ff7811f1ff2ac4760324e2b3af01a6dad42",
+            "success": 1
+          }
+        ],
+        "seed": 1,
+        "steps": 660,
+        "video": "graded privileged replay"
+      },
       "frozen": {
         "commands_sha256": "46431b1c5e5de9419c515ad1e524b8830aafa5fe20b1891fb68ddd62d501e967",
         "fresh_processes": [
@@ -469,8 +643,7 @@
           }
         ],
         "seed": 0,
-        "steps": 653,
-        "video": "post-verdict rendering (may diverge)"
+        "steps": 653
       },
       "pilot": {
         "commands_sha256": "46431b1c5e5de9419c515ad1e524b8830aafa5fe20b1891fb68ddd62d501e967",
@@ -495,10 +668,47 @@
         "steps": 653
       }
     },
-    "selected": "frozen"
+    "selected": "confirmation"
   },
   "table_rearrangement": {
     "runs": {
+      "confirmation": {
+        "commands_sha256": "ef3ec94895b79a3692279fdb89eacca11819f66c77f8088ffe0562a9d7f67967",
+        "fresh_processes": [
+          {
+            "final_sha": "19a73560e32fe34caeba20002af321676161740da5f085357ae6dc065fc74073",
+            "rows": 632,
+            "start_sha": "2da0db1f3ab32c014e86e3f330d67ebee2fb2483b7a2b15d41c83a0eb76c365b",
+            "success": true
+          },
+          {
+            "final_sha": "36284cc993068af546956b889c6e201524a25282950ec2beb2a5205ea22835c7",
+            "rows": 632,
+            "start_sha": "2da0db1f3ab32c014e86e3f330d67ebee2fb2483b7a2b15d41c83a0eb76c365b",
+            "success": true
+          }
+        ],
+        "frozen_start_sha": "2da0db1f3ab32c014e86e3f330d67ebee2fb2483b7a2b15d41c83a0eb76c365b",
+        "live": 1,
+        "live_final_sha": "76e9af316461e8b67e4b2b07df1c838b8fb5c41068ebd4e3f05fbc714c01e4bd",
+        "nop": 0,
+        "privileged": {
+          "control_steps": 632,
+          "grader_error": 0,
+          "replays": 1,
+          "replays_succeeded": 1,
+          "success": 1
+        },
+        "replay_attempts": [
+          {
+            "state_sha": "d54dc998cb620e575795c323a0249cea5d6da7e738bed800b7210fdfd775c0ca",
+            "success": 1
+          }
+        ],
+        "seed": 0,
+        "steps": 632,
+        "video": "graded privileged replay"
+      },
       "initial": {
         "commands_sha256": "ef3ec94895b79a3692279fdb89eacca11819f66c77f8088ffe0562a9d7f67967",
         "fresh_processes": [
@@ -523,7 +733,7 @@
         "steps": 632
       }
     },
-    "selected": "initial"
+    "selected": "confirmation"
   },
   "water_pouring": {
     "runs": {
@@ -544,6 +754,7 @@
           }
         ],
         "frozen_start_sha": "6446006a69576fe76949d52a4543f25fe81dbd768fd60cb08ed3cec8f2739a20",
+        "mismatch_field": "bottle/pose",
         "privileged": {
           "infra_error": 1,
           "instance_mismatch": 1,
@@ -577,8 +788,45 @@
         ],
         "seed": 1,
         "steps": 666
+      },
+      "settled_objects": {
+        "commands_sha256": "00fc95411d34d30e3a013841cda73117d6001da0e7add11a1ecae18748ce1251",
+        "fresh_processes": [
+          {
+            "final_sha": "ba2226da2f0080a38d58527d54e307a381b3c2e9e2f3b342e614d95e405e3c65",
+            "rows": 666,
+            "start_sha": "c799c48e2a67bd5c93e0cf609db2678adef48ac0933d53dea8d22217fa15a25a",
+            "success": true
+          },
+          {
+            "final_sha": "5311dc5699d000466bd48535cf88c568f3245c0fd00ad99d7eed20c71bb8f411",
+            "rows": 666,
+            "start_sha": "c799c48e2a67bd5c93e0cf609db2678adef48ac0933d53dea8d22217fa15a25a",
+            "success": true
+          }
+        ],
+        "frozen_start_sha": "c799c48e2a67bd5c93e0cf609db2678adef48ac0933d53dea8d22217fa15a25a",
+        "live": 1,
+        "live_final_sha": "f8cef653b666bba7a4555f6197db0bb7a917866e2ad9be54adb537d1f2e0e1d4",
+        "nop": 0,
+        "privileged": {
+          "control_steps": 666,
+          "grader_error": 0,
+          "replays": 1,
+          "replays_succeeded": 1,
+          "success": 1
+        },
+        "replay_attempts": [
+          {
+            "state_sha": "7af6c6feb1bc8af0b2aac6f080f014775527f352b210481aac2d0540fc0105f1",
+            "success": 1
+          }
+        ],
+        "seed": 1,
+        "steps": 666,
+        "video": "graded privileged replay"
       }
     },
-    "selected": "confirmation"
+    "selected": "settled_objects"
   }
 }

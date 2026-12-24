@@ -8,13 +8,21 @@ The [trial log](validation.json) includes prior candidates, sampled state hashes
 
 | Family | Seed | Steps | Fresh | Standard | Nop | Privileged | Video |
 |---|---:|---:|---:|---:|---:|---:|---|
+
+The Nop column is the live no-action verdict. All ten [empty privileged submissions](priv-nop.json) also scored zero in the local verifier process. Only filesystem paths were redirected for this test.
 | click_bell | 0 | 212 | 2/2 | 1 | 0 | 1 | [graded privileged replay](click_bell.mp4) |
 | drawer_open_place | 2 | 546 | 2/2 | 1 | 0 | 1 | [graded privileged replay](drawer_open_place.mp4) |
-| handle_basket | 0 | 631 | 1/2 | 0 | 0 | 0 | – |
+| handle_basket | 0 | 706 | 2/2 | 1 | 0 | 1 | [graded privileged replay](handle_basket.mp4) |
 | item_assembly | 0 | 1127 | 1/2 | 1 | 0 | 1 | [graded privileged replay](item_assembly.mp4) |
 | items_handover | 0 | 1225 | 2/2 | 1 | 0 | 1 | [graded privileged replay](items_handover.mp4) |
-| manipulate_pipette | 0 | 616 | 2/2 | – | – | infra | – |
-| mixer_operating | 0 | 604 | 2/2 | – | – | infra | – |
-| sample_loading | 0 | 653 | 0/2 | 1 | 0 | 0 | [post-verdict rendering (may diverge)](sample_loading.mp4) |
-| table_rearrangement | 0 | 632 | 2/2 | 1 | 0 | – | – |
-| water_pouring | 1 | 666 | 2/2 | – | – | infra | – |
+| manipulate_pipette | 0 | 616 | 2/2 | 1 | 0 | 1 | [graded privileged replay](manipulate_pipette.mp4) |
+| mixer_operating | 0 | 604 | 2/2 | 1 | 0 | 1 | [graded privileged replay](mixer_operating.mp4) |
+| sample_loading | 1 | 660 | 2/2 | 1 | 0 | 1 | [graded privileged replay](sample_loading.mp4) |
+| table_rearrangement | 0 | 632 | 2/2 | 1 | 0 | 1 | [graded privileged replay](table_rearrangement.mp4) |
+| water_pouring | 1 | 666 | 2/2 | 1 | 0 | 1 | [graded privileged replay](water_pouring.mp4) |
+
+The extended_hold trial repeats the final target of the seed 0 basket demonstration for another 75 steps within the same horizon. All scoring rules are identical.
+
+[Candidate trials](candidates.json) list the additional native basket and tube-placement seed searches. A task program may stop before it produces a valid trajectory. The reference execution for each row is identified by the selected entry in the trial log.
+
+Cold starts on other workers exposed pose mismatches for the bottle and two beakers. The settled_objects trials use the recorded poses with motion cleared before the first observation. The scoring predicates and step budgets are unchanged.

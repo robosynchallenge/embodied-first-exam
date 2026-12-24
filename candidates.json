@@ -1,0 +1,79 @@
+[
+  {
+    "family": "handle_basket",
+    "seed": 0,
+    "steps": 631,
+    "outcome": "success",
+    "success": true
+  },
+  {
+    "family": "handle_basket",
+    "seed": 1,
+    "steps": 481,
+    "outcome": "segment_validation_failed",
+    "success": false
+  },
+  {
+    "family": "handle_basket",
+    "seed": 2,
+    "steps": 518,
+    "outcome": "segment_validation_failed",
+    "success": false
+  },
+  {
+    "family": "handle_basket",
+    "seed": 3,
+    "steps": 423,
+    "outcome": "segment_validation_failed",
+    "success": false
+  },
+  {
+    "family": "handle_basket",
+    "seed": 4,
+    "steps": 401,
+    "outcome": "segment_validation_failed",
+    "success": false
+  },
+  {
+    "family": "handle_basket",
+    "seed": 5,
+    "steps": 629,
+    "outcome": "success",
+    "success": true
+  },
+  {
+    "family": "handle_basket",
+    "seed": 7,
+    "steps": 562,
+    "outcome": "segment_validation_failed",
+    "success": false
+  },
+  {
+    "family": "handle_basket",
+    "seed": 8,
+    "steps": 429,
+    "outcome": "segment_validation_failed",
+    "success": false
+  },
+  {
+    "family": "handle_basket",
+    "seed": 9,
+    "steps": 678,
+    "outcome": "task_incomplete",
+    "success": false
+  },
+  {
+    "family": "sample_loading",
+    "seed": 0,
+    "steps": 653,
+    "outcome": "success",
+    "success": true
+  },
+  {
+    "family": "sample_loading",
+    "seed": 1,
+    "steps": 660,
+    "outcome": "success",
+    "success": true
+  }
+]

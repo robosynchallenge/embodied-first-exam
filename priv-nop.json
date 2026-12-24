@@ -1,0 +1,52 @@
+{
+  "robosynchallenge-click-bell-i00-privileged": {
+    "success": 0,
+    "invalid_trajectory": 1,
+    "grader_error": 0
+  },
+  "robosynchallenge-drawer-open-place-i00-privileged": {
+    "success": 0,
+    "invalid_trajectory": 1,
+    "grader_error": 0
+  },
+  "robosynchallenge-handle-basket-i00-privileged": {
+    "success": 0,
+    "invalid_trajectory": 1,
+    "grader_error": 0
+  },
+  "robosynchallenge-item-assembly-i00-privileged": {
+    "success": 0,
+    "invalid_trajectory": 1,
+    "grader_error": 0
+  },
+  "robosynchallenge-items-handover-i00-privileged": {
+    "success": 0,
+    "invalid_trajectory": 1,
+    "grader_error": 0
+  },
+  "robosynchallenge-manipulate-pipette-i00-privileged": {
+    "success": 0,
+    "invalid_trajectory": 1,
+    "grader_error": 0
+  },
+  "robosynchallenge-mixer-operating-i00-privileged": {
+    "success": 0,
+    "invalid_trajectory": 1,
+    "grader_error": 0
+  },
+  "robosynchallenge-sample-loading-i00-privileged": {
+    "success": 0,
+    "invalid_trajectory": 1,
+    "grader_error": 0
+  },
+  "robosynchallenge-table-rearrangement-i00-privileged": {
+    "success": 0,
+    "invalid_trajectory": 1,
+    "grader_error": 0
+  },
+  "robosynchallenge-water-pouring-i00-privileged": {
+    "success": 0,
+    "invalid_trajectory": 1,
+    "grader_error": 0
+  }
+}
